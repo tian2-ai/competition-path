@@ -17,6 +17,10 @@ from pathlib import Path
 PLUGIN_ROOT = Path(__file__).resolve().parents[1]
 CHECKSUM_FILE = PLUGIN_ROOT / "CHECKSUMS.sha256"
 IGNORED_NAMES = {".DS_Store"}
+# ⚠️ 安装后的插件缓存里会出现运行时产物（`.in_use/<pid>` 是 Claude Code 的进程锁）。
+#    它们不属于分发包 —— 不忽略的话，用户装完自查会看到「多余」而误以为包被篡改。
+#    **误报会毁掉判据的可信度**，比漏报更伤。
+IGNORED_DIRS = {".in_use", "__pycache__", ".git"}
 
 
 def package_files() -> set[str]:
@@ -24,7 +28,9 @@ def package_files() -> set[str]:
     for path in PLUGIN_ROOT.rglob("*"):
         if not path.is_file() or path == CHECKSUM_FILE:
             continue
-        if path.name in IGNORED_NAMES or path.suffix == ".pyc" or "__pycache__" in path.parts:
+        if path.name in IGNORED_NAMES or path.suffix == ".pyc":
+            continue
+        if IGNORED_DIRS & set(path.parts):
             continue
         files.add(path.relative_to(PLUGIN_ROOT).as_posix())
     return files
