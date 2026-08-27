@@ -1,0 +1,26 @@
+{
+  "name": "competition-path",
+  "version": "0.1.0",
+  "description": "帮中国学生选学科竞赛并排备考时间表 —— 先判能不能报，再定打哪个。覆盖物理、化学、生物、信息学、数学、经济商科、天文，含国内五大学科竞赛。",
+  "author": { "name": "competition-path contributors", "url": "https://github.com/tian2-ai" },
+  "homepage": "https://github.com/tian2-ai/competition-path#readme",
+  "repository": "https://github.com/tian2-ai/competition-path",
+  "license": "MIT",
+  "keywords": ["olympiad", "stem-competition", "college-admissions", "china", "education"],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Competition Path",
+    "shortDescription": "选竞赛先判资格，再排时间表。",
+    "longDescription": "中国学生选学科竞赛最贵的错误不是选错难度，是准备一年才发现根本报不了。主办方把限制藏在四个不同的地方——明文国籍条款、属地条款、组织结构、以及「缺失而非禁止」。这个 skill 先判资格再谈选赛，覆盖物理、化学、生物、信息学、数学、经济商科与天文，含英美加赛事与国内五大学科竞赛，并输出可验证的备考时间表。",
+    "developerName": "competition-path contributors",
+    "category": "Education",
+    "websiteURL": "https://tian2-ai.github.io/competition-path/",
+    "capabilities": ["Planning", "Research", "Eligibility screening"],
+    "defaultPrompt": [
+      "我孩子高一读 IB，想申请美国大学，该考什么竞赛？",
+      "国际部的学生能不能打国内物理竞赛？",
+      "中国学生能不能考 USAPhO / USACO / NEC？"
+    ],
+    "brandColor": "#1F6F5C"
+  }
+}

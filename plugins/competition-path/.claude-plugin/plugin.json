@@ -1,0 +1,6 @@
+{
+  "name": "competition-path",
+  "version": "0.1.0",
+  "description": "帮中国学生选学科竞赛并排备考时间表 —— 先判能不能报，再定打哪个。覆盖物理、化学、生物、信息学、数学、经济商科、天文，含国内五大学科竞赛。",
+  "author": { "name": "competition-path contributors" }
+}

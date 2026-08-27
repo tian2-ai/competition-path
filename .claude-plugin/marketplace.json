@@ -1,0 +1,16 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "competition-path",
+  "description": "Pick the right STEM competition and build a prep timetable — eligibility first, for students in mainland China.",
+  "owner": { "name": "competition-path contributors" },
+  "plugins": [
+    {
+      "name": "competition-path",
+      "description": "选竞赛先判资格：覆盖物理、化学、生物、信息学、数学、经济商科与天文，含英美加赛事与国内五大学科竞赛，并给出备考时间表。",
+      "version": "0.1.0",
+      "author": { "name": "competition-path contributors" },
+      "category": "education",
+      "source": "./plugins/competition-path"
+    }
+  ]
+}

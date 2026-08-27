@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>competition-path · 选竞赛先判资格</title>
+<meta name="description" content="帮中国学生选学科竞赛并排备考时间表。先判能不能报，再谈打哪个 —— 覆盖物理、化学、生物、信息学、数学、经济商科与天文，含国内五大学科竞赛。">
+<style>
+  :root{ --bg:#fbfbf9; --fg:#1a1c1a; --mut:#666b66; --line:#e2e6e1;
+         --card:#fff; --accent:#1f6f5c; --warn:#b3452c; --code:#f2f4f1; }
+  @media (prefers-color-scheme:dark){
+    :root{ --bg:#141715; --fg:#e8ebe7; --mut:#949a93; --line:#2b302c;
+           --card:#1c201d; --accent:#5cc0a4; --warn:#e88b73; --code:#222623; } }
+  :root[data-theme="dark"]{ --bg:#141715; --fg:#e8ebe7; --mut:#949a93; --line:#2b302c;
+    --card:#1c201d; --accent:#5cc0a4; --warn:#e88b73; --code:#222623; }
+  :root[data-theme="light"]{ --bg:#fbfbf9; --fg:#1a1c1a; --mut:#666b66; --line:#e2e6e1;
+    --card:#fff; --accent:#1f6f5c; --warn:#b3452c; --code:#f2f4f1; }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);
+    font:16px/1.78 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    -webkit-font-smoothing:antialiased}
+  .wrap{max-width:840px;margin:0 auto;padding:0 24px}
+  header{padding:84px 0 52px;border-bottom:1px solid var(--line)}
+  h1{font-size:2.5rem;line-height:1.16;margin:0 0 16px;letter-spacing:-.02em}
+  .sub{font-size:1.16rem;color:var(--mut);margin:0 0 8px}
+  .en{font-size:.94rem;color:var(--mut);margin:0}
+  .cta{margin-top:32px;display:flex;gap:12px;flex-wrap:wrap}
+  .btn{display:inline-block;padding:11px 20px;border-radius:8px;text-decoration:none;
+    font-weight:600;font-size:.95rem;border:1px solid var(--line);color:var(--fg);
+    background:var(--card);transition:transform .12s,border-color .12s}
+  .btn:hover{transform:translateY(-1px);border-color:var(--accent)}
+  .btn.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+  section{padding:52px 0;border-bottom:1px solid var(--line)}
+  section:last-of-type{border-bottom:none}
+  h2{font-size:1.48rem;margin:0 0 18px;letter-spacing:-.01em}
+  h3{font-size:1.04rem;margin:28px 0 8px}
+  p{margin:0 0 15px}
+  .lead{font-size:1.05rem}
+  code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.88em;
+    background:var(--code);padding:2px 6px;border-radius:4px}
+  pre{background:var(--code);padding:16px 18px;border-radius:10px;overflow-x:auto;
+    font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.85rem;line-height:1.6}
+  pre code{background:none;padding:0}
+  .tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  table{border-collapse:collapse;width:100%;font-size:.92rem;min-width:520px}
+  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-weight:600;color:var(--mut);font-size:.85rem}
+  .trap{border-left:3px solid var(--warn);padding:2px 0 2px 18px;margin:0 0 24px}
+  .trap h3{margin:0 0 6px}
+  .trap p{margin:0;color:var(--mut);font-size:.93rem;line-height:1.7}
+  .cards{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+  .card h4{margin:0 0 7px;font-size:.97rem}
+  .card p{margin:0;font-size:.89rem;color:var(--mut);line-height:1.65}
+  .note{background:var(--card);border:1px solid var(--line);border-radius:10px;
+    padding:16px 18px;font-size:.92rem;color:var(--mut)}
+  .big{font-size:1.1rem;color:var(--fg);border-left:3px solid var(--accent);
+    padding-left:18px;margin:24px 0}
+  footer{padding:42px 0 70px;color:var(--mut);font-size:.88rem}
+  footer a{color:var(--mut)}
+  ul{padding-left:22px;margin:0 0 15px} li{margin-bottom:7px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <h1>competition-path</h1>
+    <p class="sub">帮中国学生选学科竞赛并排备考时间表。<br><strong>先判能不能报，再谈打哪个。</strong></p>
+    <p class="en">Pick the right STEM competition and build a prep timetable — eligibility first, for students in mainland China.</p>
+    <div class="cta">
+      <a class="btn primary" href="https://github.com/tian2-ai/competition-path">GitHub</a>
+      <a class="btn" href="https://github.com/tian2-ai/competition-path/blob/main/plugins/competition-path/skills/competition-path/SKILL.md">读 SKILL.md</a>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <h2>最贵的错误</h2>
+    <p class="lead">不是选错难度，是<strong>准备了一年才发现根本报不了</strong>。</p>
+    <p>这一点在中文资料里普遍写不清楚 —— 不是因为难查，是因为<strong>主办方把限制藏在四个不同的地方</strong>。</p>
+    <div class="tw"><table>
+      <tr><th>形态</th><th>实例</th></tr>
+      <tr><td><strong>明文国籍/居留条款</strong></td><td><strong>F=ma</strong>：须美国公民/绿卡/<em>或就读美国学校</em>，且<strong>考试时人在美国境内</strong>。USAPhO 更严，就读美国学校都不够</td></tr>
+      <tr><td><strong>属地条款</strong><br>（不提国籍，提"在哪读书"）</td><td><strong>CCC</strong>："attending a Canadian high school"；<strong>国内生物 CBO</strong>：「外籍学生不具备参赛资格」</td></tr>
+      <tr><td><strong>组织结构</strong><br>（条款不写，结构堵死）</td><td><strong>USNCO</strong>：只能在"学生高中所在<em>分会</em>"考，而中国没有 ACS 分会</td></tr>
+      <tr><td><strong>缺失而非禁止</strong><br>（最阴）</td><td><strong>NEC</strong>：四年官方规则里<strong>一条国籍条款都没有</strong>，但报名门户下拉框只有「50 州 + DC」</td></tr>
+    </table></div>
+    <p class="note">⚠️ 最后一种最难防 —— <strong>机构可以诚实引用规则，却依然误导你。</strong></p>
+    <div class="big">所以有一条终极自查：<strong>走到报名页最后一步，看有没有你能选的选项。</strong><br>规则读一百遍读不出来，点一次就知道。</div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>几条会改变规划的结论</h2>
+
+    <div class="trap">
+      <h3>「读 AP 就走美国物理线」是错的</h3>
+      <p>资格由<strong>身份和所在地</strong>决定，不是课程体系。在大陆读书的学生<strong>连 F=ma 都报不了</strong> —— 国际学校不算"美国学校"，人也不在美国境内。</p>
+    </div>
+
+    <div class="trap">
+      <h3>国内竞赛的门槛是「学籍」</h3>
+      <p>读 AP / A-Level / IB 不决定能不能打，<strong>有没有大陆普通高中学籍</strong>才决定。公立国际部通常有，民办国际化学校多半没有 —— 必须逐校核实。自查方法：找教务处要 G 开头 19 位的全国学籍号。</p>
+    </div>
+
+    <div class="trap">
+      <h3>USACO 在 2025-26 改制了</h3>
+      <p>US Open 变成只邀请美国选手的<strong>线下监考赛</strong>，大陆学生天花板卡在线上四档。而且 gold 升 platinum 必须拿 certified 成绩，<strong>只认美东周六 12:00 的窗口 —— 北京时间凌晨 0:00–1:15</strong>。中文资料至今仍按旧格式介绍。</p>
+    </div>
+
+    <div class="trap">
+      <h3>竞赛与国内升学的三条常见说法都已过时</h3>
+      <p>而且方向与机构宣传<strong>相反</strong>：「国决二等奖能强基破格」已各校各表、多校取消该通道；「金秋营签约降分」通道不存在；教育部 2026 文件<strong>明文要求综合评价"淡化学科竞赛导向"</strong>。</p>
+    </div>
+
+    <div class="trap">
+      <h3>跨学科比奖项含金量会失真</h3>
+      <p>化学国决一等奖约 <strong>35%</strong>，物理约 <strong>1/6</strong>。同样叫"国决一等奖"，难度差得远。</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>覆盖</h2>
+    <div class="cards">
+      <div class="card"><h4>物理 · 天文</h4><p>BPhO 各级 / Round 1 / Round 2 · F=ma · USAPhO · PhysicsBowl · CPhO · BAAO</p></div>
+      <div class="card"><h4>化学 · 生物</h4><p>UKChO · USNCO · CChO · BBO · USABO · CBO · Brain Bee</p></div>
+      <div class="card"><h4>信息学</h4><p>IOI · USACO · CSP-J/S → NOIP → NOI · BIO · CCC</p></div>
+      <div class="card"><h4>经济商科</h4><p>IEO · NEC · 沃顿投资竞赛 ·（FBLA / DECA 的真实状况）</p></div>
+      <div class="card"><h4>数学</h4><p>AMC / AIME —— 作为相邻线，给配比与撞期建议</p></div>
+      <div class="card"><h4>国内五大学科</h4><p>分级链条、章程原文、保送与强基的 2026 实况</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>安装</h2>
+    <h3>Codex</h3>
+    <pre><code>codex plugin marketplace add tian2-ai/competition-path
+codex plugin add competition-path@competition-path</code></pre>
+    <h3>Claude Code</h3>
+    <pre><code>claude plugin marketplace add tian2-ai/competition-path --scope user
+claude plugin install competition-path@competition-path --scope user</code></pre>
+    <p>安装后请新开一个线程（Codex）或重启 Claude Code。无外部依赖。</p>
+    <p>装好之后直接问：<br><code>我孩子高一读 IB，想申请美国大学，该考什么竞赛？</code></p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>诚实边界</h2>
+    <ul>
+      <li><strong>日期、报名方式、资格条款每年都变。</strong> skill 内所有表格带「已核对」日期，过期必须重查 —— 资格条款一变，整个方案作废</li>
+      <li><strong>不推荐任何具体培训机构或课程</strong></li>
+      <li><strong>不替用户报名、不填任何个人信息</strong></li>
+      <li>非 STEM 赛事（艺术、语言、辩论、模联）不在覆盖范围</li>
+      <li>竞赛不是申请的万能解 —— GPA、标化、文书、活动的整体权重都在竞赛之上</li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    MIT License ·
+    <a href="https://github.com/tian2-ai/competition-path">github.com/tian2-ai/competition-path</a>
+  </div>
+</footer>
+
+</body>
+</html>

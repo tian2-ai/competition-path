@@ -1,0 +1,12 @@
+{
+  "name": "competition-path",
+  "interface": { "displayName": "Competition Path" },
+  "plugins": [
+    {
+      "name": "competition-path",
+      "source": { "source": "local", "path": "./plugins/competition-path" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Education"
+    }
+  ]
+}

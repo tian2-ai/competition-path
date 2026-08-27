@@ -1,0 +1,33 @@
+name: validate-marketplace
+on:
+  push:
+  pull_request:
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Parse manifests
+        run: |
+          python -m json.tool .agents/plugins/marketplace.json >/dev/null
+          python -m json.tool .claude-plugin/marketplace.json >/dev/null
+          python -m json.tool plugins/competition-path/.claude-plugin/plugin.json >/dev/null
+          python -m json.tool plugins/competition-path/.codex-plugin/plugin.json >/dev/null
+      - name: Skill frontmatter present
+        run: |
+          test -f plugins/competition-path/skills/competition-path/SKILL.md
+          head -1 plugins/competition-path/skills/competition-path/SKILL.md | grep -qx -- '---'
+      - name: References present
+        run: |
+          for f in physics chemistry-biology informatics-economics domestic; do
+            test -f "plugins/competition-path/skills/competition-path/references/$f.md" || exit 1
+          done
+      - name: No personal data
+        run: |
+          ! grep -rniE '/Users/|/Volumes/|pan\.baidu|Personal-Vault' \
+            plugins/competition-path/skills/ || exit 1
+      - name: Verify release checksums
+        run: python plugins/competition-path/scripts/verify_package.py
